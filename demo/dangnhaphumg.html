@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CỔNG THÔNG TIN ĐÀO TẠO ĐẠI HỌC - TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Inter & Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            humg: {
+              blue: '#0B4C8C',
+              dark: '#07325D',
+              light: '#0E62B3',
+              accent: '#F37021',
+              gold: '#E5A823',
+              border: '#E2E8F0',
+              bg: '#F4F7FB'
+            }
+          },
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Roboto', sans-serif;
+    }
+    .humg-gradient-header {
+      background: linear-gradient(135deg, #07325D 0%, #0B4C8C 55%, #1868b7 100%);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+    .badge-ribbon {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Utility Ribbon -->
+  <div class="bg-[#052647] text-white text-xs py-1.5 border-b border-blue-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-4">
+        <span class="inline-flex items-center gap-1.5 text-blue-200">
+          <i class="fa-solid fa-graduation-cap text-humg-accent"></i>
+          <span class="font-medium">Cổng thông tin đào tạo tín chỉ chính quy</span>
+        </span>
+        <span class="hidden md:inline text-blue-400">|</span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+          <i class="fa-solid fa-phone text-blue-400"></i> Hotline học vụ: (024) 3838 9633
+        </span>
+      </div>
+      <div class="flex items-center space-x-3 text-xs">
+        <a href="https://humg.edu.vn" target="_blank" class="hover:text-humg-accent transition">Trang chủ HUMG</a>
+        <span class="text-blue-500">|</span>
+        <a href="#modal-help" onclick="openHelpModal('Thủ tục một cửa online')" class="hover:text-humg-accent transition">Một cửa Online</a>
+        <span class="text-blue-500">|</span>
+        <a href="https://outlook.office.com" target="_blank" class="hover:text-humg-accent transition flex items-center gap-1">
+          <i class="fa-solid fa-envelope text-yellow-400"></i> E-mail HUMG
+        </a>
+        <span class="text-blue-500">|</span>
+        <a href="#modal-help" onclick="openHelpModal('Khảo sát & Đánh giá')" class="hover:text-humg-accent transition text-yellow-300 font-medium">Khảo sát đánh giá</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main University Header -->
+  <header class="humg-gradient-header text-white shadow-md relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Logo and Titles -->
+      <div class="flex items-center gap-3.5 w-full md:w-auto">
+        <div class="bg-white p-1 rounded-full shadow-md flex-shrink-0 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16">
+          <!-- Stylized HUMG Emblem Representation -->
+          <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#0B4C8C" stroke-width="4" fill="#F8FAFC"/>
+            <circle cx="50" cy="50" r="38" fill="#0B4C8C"/>
+            <!-- Pickaxe and Compass stylized symbol -->
+            <path d="M30 65 L70 35 M32 37 L68 63" stroke="#F37021" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#F37021" stroke-width="2"/>
+            <path d="M50 40 L50 60 M40 50 L60 50" stroke="#0B4C8C" stroke-width="3"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xs sm:text-sm font-bold tracking-wider text-blue-200 uppercase">Bộ Giáo Dục và Đào Tạo</h2>
+          <h1 class="text-base sm:text-xl font-black text-white uppercase tracking-tight leading-tight">
+            TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT
+          </h1>
+          <div class="inline-flex items-center gap-1.5 mt-0.5">
+            <span class="bg-humg-accent text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded text-white shadow-sm uppercase tracking-wide">
+              Hệ thống QLĐT
+            </span>
+            <span class="text-xs sm:text-sm text-yellow-300 font-medium">CỔNG THÔNG TIN ĐÀO TẠO ĐẠI HỌC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action / Status header indicators -->
+      <div class="hidden lg:flex items-center gap-6 text-right">
+        <div class="border-l border-blue-400/30 pl-4">
+          <p class="text-[11px] text-blue-200">Học kỳ hiện tại</p>
+          <p class="text-sm font-bold text-white flex items-center justify-end gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Học kỳ 2 (2025 - 2026)
+          </p>
+        </div>
+        <div class="border-l border-blue-400/30 pl-4">
+          <p class="text-[11px] text-blue-200">Hỗ trợ kỹ thuật</p>
+          <p class="text-xs font-semibold text-yellow-300">daotao@humg.edu.vn</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="bg-white/10 backdrop-blur-md border-t border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-11 text-sm font-medium">
+          <!-- Desktop Nav Links -->
+          <div class="hidden md:flex items-center space-x-1 overflow-x-auto text-blue-50 py-1">
+            <button onclick="switchTab('tab-all')" class="nav-btn active px-3.5 py-1.5 rounded-md text-white bg-blue-900/60 hover:bg-blue-800 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-house text-xs"></i> Trang chủ
+            </button>
+            <button onclick="switchTab('tab-news')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition">
+              <i class="fa-regular fa-newspaper text-xs mr-1"></i> Tin tức
+            </button>
+            <button onclick="switchTab('tab-notices')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition">
+              <i class="fa-solid fa-bullhorn text-xs mr-1 text-humg-accent"></i> Thông báo học vụ
+            </button>
+            <button onclick="switchTab('tab-guides')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition">
+              <i class="fa-solid fa-book-open text-xs mr-1"></i> Hướng dẫn SV
+            </button>
+            <button onclick="checkAuthAndNavigate('Đăng ký môn học')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition text-yellow-300">
+              <i class="fa-solid fa-pen-to-square text-xs mr-1"></i> Đăng ký học phần
+            </button>
+            <button onclick="checkAuthAndNavigate('Tra cứu điểm')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition">
+              <i class="fa-solid fa-chart-simple text-xs mr-1"></i> Tra cứu điểm
+            </button>
+            <button onclick="checkAuthAndNavigate('Thời khóa biểu')" class="nav-btn px-3 py-1.5 rounded-md hover:bg-white/10 transition">
+              <i class="fa-solid fa-calendar-days text-xs mr-1"></i> Thời khóa biểu
+            </button>
+          </div>
+
+          <!-- Mobile Toggle Button -->
+          <div class="flex md:hidden items-center justify-between w-full py-2">
+            <span class="text-xs font-semibold text-blue-200 uppercase">Danh mục chính</span>
+            <button id="mobileMenuBtn" class="p-1.5 rounded text-white hover:bg-blue-800">
+              <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+          </div>
+
+          <!-- Search quickbox -->
+          <div class="hidden sm:flex items-center">
+            <div class="relative">
+              <input type="text" id="searchInput" placeholder="Tìm kiếm thông báo..." 
+                     class="w-48 lg:w-64 text-xs bg-blue-950/70 border border-blue-400/40 rounded-full px-3 py-1.5 pl-8 text-white placeholder-blue-300/70 focus:outline-none focus:ring-2 focus:ring-humg-accent focus:w-72 transition-all">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-blue-300"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Nav Menu (Collapsible) -->
+        <div id="mobileMenu" class="hidden md:hidden pb-3 pt-1 border-t border-blue-700/50 flex flex-col space-y-1 text-sm">
+          <button onclick="switchTab('tab-all'); toggleMobileMenu()" class="text-left px-3 py-2 rounded text-white bg-blue-900/60">Trang chủ</button>
+          <button onclick="switchTab('tab-news'); toggleMobileMenu()" class="text-left px-3 py-2 rounded hover:bg-blue-800/40 text-blue-100">Tin tức đào tạo</button>
+          <button onclick="switchTab('tab-notices'); toggleMobileMenu()" class="text-left px-3 py-2 rounded hover:bg-blue-800/40 text-blue-100">Thông báo học vụ</button>
+          <button onclick="switchTab('tab-guides'); toggleMobileMenu()" class="text-left px-3 py-2 rounded hover:bg-blue-800/40 text-blue-100">Hướng dẫn sử dụng</button>
+          <button onclick="checkAuthAndNavigate('Đăng ký học phần'); toggleMobileMenu()" class="text-left px-3 py-2 rounded hover:bg-blue-800/40 text-yellow-300 font-semibold">Đăng ký học phần</button>
+          <button onclick="checkAuthAndNavigate('Thời khóa biểu'); toggleMobileMenu()" class="text-left px-3 py-2 rounded hover:bg-blue-800/40 text-blue-100">Thời khóa biểu</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full">
+    
+    <!-- Urgent Broadcast Alert Bar -->
+    <div class="mb-5 bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-humg-accent rounded-r-lg p-3 sm:p-4 shadow-sm flex items-center justify-between gap-3 text-xs sm:text-sm text-slate-800">
+      <div class="flex items-center gap-2.5 overflow-hidden">
+        <span class="flex-shrink-0 bg-humg-accent text-white text-[11px] font-bold px-2 py-0.5 rounded uppercase flex items-center gap-1">
+          <i class="fa-solid fa-bell animate-bounce"></i> Chú ý
+        </span>
+        <div class="truncate font-medium text-slate-700">
+          <span class="text-humg-blue font-bold">[KHOÁ 69, 70, 71]</span> Kế hoạch đăng ký nguyện vọng học phần Đợt 2 - Học kỳ 2 (2025-2026) bắt đầu từ 08h00 ngày 20/02/2026.
+        </div>
+      </div>
+      <button onclick="showModal('Thông báo đợt đăng ký tín chỉ', 'Sinh viên lưu ý kiểm tra học phần tiên quyết, công nợ học phí và đăng ký đúng khung giờ của Khoa/Bộ môn được công bố trên trang đào tạo. Mọi thắc mắc liên hệ phòng Đào tạo Đại học qua email hoặc trực tiếp tại Nhà C12.')" 
+              class="flex-shrink-0 text-xs text-humg-blue hover:text-humg-accent font-semibold underline ml-2">
+        Chi tiết &rarr;
+      </button>
+    </div>
+
+    <!-- 2-Column Responsive Grid (Left/Center content + Right widgets & Login) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN: Slider & Content Tabs (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Visual Hero Banner / Carousel -->
+        <div class="relative bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden group">
+          <div class="relative h-48 sm:h-64 bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white flex flex-col justify-end p-6">
+            <div class="absolute inset-0 opacity-25 mix-blend-overlay">
+              <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                <path d="M10 10 L90 90 M90 10 L10 90" stroke="#fff" stroke-width="0.5" />
+              </svg>
+            </div>
+            
+            <div class="relative z-10 max-w-2xl">
+              <span class="inline-block bg-humg-accent/90 text-white font-semibold text-xs px-2.5 py-1 rounded mb-2">
+                HỆ THỐNG QUẢN LÝ ĐÀO TẠO MỚI
+              </span>
+              <h3 class="text-lg sm:text-2xl font-bold leading-snug drop-shadow-sm">
+                Chào mừng bạn đến với Cổng Đào Tạo Đại Học HUMG
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">
+                Tra cứu kế hoạch học tập, thời khóa biểu, đăng ký môn học và theo dõi bảng điểm học kỳ theo chuẩn tín chỉ đại học hiện đại.
+              </p>
+            </div>
+
+            <!-- Slide Indicators -->
+            <div class="absolute top-4 right-4 flex space-x-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-humg-accent"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/40"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/40"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Filter Tabs -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sm:p-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
+            <div class="flex space-x-2" id="categoryTabs">
+              <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-pill active px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-humg-blue text-white shadow-sm transition">
+                Tất cả
+              </button>
+              <button onclick="filterCategory('thong-bao')" id="btn-cat-thong-bao" class="cat-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                Thông báo đào tạo
+              </button>
+              <button onclick="filterCategory('tin-tuc')" id="btn-cat-tin-tuc" class="cat-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                Tin tức học vụ
+              </button>
+              <button onclick="filterCategory('huong-dan')" id="btn-cat-huong-dan" class="cat-pill px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                Hướng dẫn
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-400 font-medium">
+              <span id="articleCount">6</span> bài viết
+            </div>
+          </div>
+
+          <!-- Dynamic Articles List -->
+          <div id="articlesContainer" class="divide-y divide-slate-100 mt-2">
+            <!-- Article Item 1 -->
+            <article class="py-3.5 group flex gap-3 sm:gap-4 items-start article-item" data-category="thong-bao">
+              <div class="flex-shrink-0 text-center bg-blue-50 border border-blue-200 rounded-lg p-2 w-14 sm:w-16">
+                <span class="block text-base sm:text-lg font-black text-humg-blue leading-none">18</span>
+                <span class="block text-[10px] sm:text-xs text-slate-500 font-medium uppercase mt-0.5">Th02</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-100">
+                    <i class="fa-solid fa-fire text-[10px] mr-1"></i>Học phần
+                  </span>
+                  <span class="text-xs text-slate-400">Đăng bởi Phòng ĐTĐH</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-humg-blue transition line-clamp-2 cursor-pointer"
+                    onclick="openArticle(1)">
+                  Thông báo về việc tổ chức đăng ký khối lượng học tập đợt bổ sung Học kỳ II năm học 2025 - 2026
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  Căn cứ kế hoạch năm học, Nhà trường mở cổng đăng ký bổ sung cho sinh viên các khóa có nhu cầu cải thiện điểm, học trả nợ và học vượt khối lượng học tập...
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
+                  <span><i class="fa-regular fa-eye mr-1"></i> 1,420 lượt xem</span>
+                  <button onclick="openArticle(1)" class="text-humg-blue font-semibold hover:underline flex items-center gap-1">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Item 2 -->
+            <article class="py-3.5 group flex gap-3 sm:gap-4 items-start article-item" data-category="thong-bao">
+              <div class="flex-shrink-0 text-center bg-blue-50 border border-blue-200 rounded-lg p-2 w-14 sm:w-16">
+                <span class="block text-base sm:text-lg font-black text-humg-blue leading-none">15</span>
+                <span class="block text-[10px] sm:text-xs text-slate-500 font-medium uppercase mt-0.5">Th02</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-humg-blue bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                    Lịch thi
+                  </span>
+                  <span class="text-xs text-slate-400">Khảo thí & ĐBCL</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-humg-blue transition line-clamp-2 cursor-pointer"
+                    onclick="openArticle(2)">
+                  Lịch thi kết thúc học phần đợt thi chính thức Học kỳ I năm học 2025 - 2026 (Điều chỉnh)
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  Sinh viên tra cứu mã phòng thi, danh sách số báo danh và quy chế thi kết thúc học phần trực tiếp trên trang cá nhân hoặc bảng tin các Khoa chuyên ngành...
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
+                  <span><i class="fa-regular fa-eye mr-1"></i> 3,892 lượt xem</span>
+                  <button onclick="openArticle(2)" class="text-humg-blue font-semibold hover:underline flex items-center gap-1">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Item 3 -->
+            <article class="py-3.5 group flex gap-3 sm:gap-4 items-start article-item" data-category="huong-dan">
+              <div class="flex-shrink-0 text-center bg-emerald-50 border border-emerald-200 rounded-lg p-2 w-14 sm:w-16">
+                <span class="block text-base sm:text-lg font-black text-emerald-700 leading-none">10</span>
+                <span class="block text-[10px] sm:text-xs text-slate-500 font-medium uppercase mt-0.5">Th02</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    Hướng dẫn
+                  </span>
+                  <span class="text-xs text-slate-400">Trung tâm CNTT</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-humg-blue transition line-clamp-2 cursor-pointer"
+                    onclick="openArticle(3)">
+                  Hướng dẫn cài đặt xác thực 2 bước (MFA) & Đăng nhập bằng tài khoản Office 365 HUMG
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  Nhằm nâng cao an toàn thông tin dữ liệu sinh viên, cổng Đào tạo HUMG áp dụng đồng bộ tài khoản Microsoft 365 định dạng @ms.humg.edu.vn cho toàn thể sinh viên...
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
+                  <span><i class="fa-regular fa-eye mr-1"></i> 5,120 lượt xem</span>
+                  <button onclick="openArticle(3)" class="text-humg-blue font-semibold hover:underline flex items-center gap-1">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Item 4 -->
+            <article class="py-3.5 group flex gap-3 sm:gap-4 items-start article-item" data-category="tin-tuc">
+              <div class="flex-shrink-0 text-center bg-purple-50 border border-purple-200 rounded-lg p-2 w-14 sm:w-16">
+                <span class="block text-base sm:text-lg font-black text-purple-700 leading-none">05</span>
+                <span class="block text-[10px] sm:text-xs text-slate-500 font-medium uppercase mt-0.5">Th02</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                    Tốt nghiệp
+                  </span>
+                  <span class="text-xs text-slate-400">Phòng ĐTĐH</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-humg-blue transition line-clamp-2 cursor-pointer"
+                    onclick="openArticle(4)">
+                  Thông báo kế hoạch nộp hồ sơ xét tốt nghiệp đợt tháng 03/2026 cho sinh viên Đại học chính quy
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  Các sinh viên đủ điều kiện tích lũy tín chỉ, chuẩn đầu ra Tiếng Anh và Tin học thực hiện kiểm tra đối chiếu dữ liệu điểm tại phân hệ sinh viên trước ngày 28/02...
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
+                  <span><i class="fa-regular fa-eye mr-1"></i> 2,741 lượt xem</span>
+                  <button onclick="openArticle(4)" class="text-humg-blue font-semibold hover:underline flex items-center gap-1">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Item 5 -->
+            <article class="py-3.5 group flex gap-3 sm:gap-4 items-start article-item" data-category="huong-dan">
+              <div class="flex-shrink-0 text-center bg-emerald-50 border border-emerald-200 rounded-lg p-2 w-14 sm:w-16">
+                <span class="block text-base sm:text-lg font-black text-emerald-700 leading-none">28</span>
+                <span class="block text-[10px] sm:text-xs text-slate-500 font-medium uppercase mt-0.5">Th01</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    Hướng dẫn
+                  </span>
+                  <span class="text-xs text-slate-400">Thủ tục 1 cửa</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-humg-blue transition line-clamp-2 cursor-pointer"
+                    onclick="openArticle(5)">
+                  Quy trình xin cấp bảng điểm, giấy chứng nhận sinh viên qua hệ thống Một cửa Online
+                </h4>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  Hướng dẫn chi tiết từng bước nộp yêu cầu trực tuyến trên cổng một cửa, thanh toán lệ phí online và nhận kết quả chuyển phát về địa chỉ cư trú...
+                </p>
+                <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
+                  <span><i class="fa-regular fa-eye mr-1"></i> 4,310 lượt xem</span>
+                  <button onclick="openArticle(5)" class="text-humg-blue font-semibold hover:underline flex items-center gap-1">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination Mock -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Hiển thị 1 - 5 trong số 28 thông báo</span>
+            <div class="flex space-x-1">
+              <button class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">&laquo;</button>
+              <button class="px-2.5 py-1 rounded bg-humg-blue text-white font-bold">1</button>
+              <button class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200">2</button>
+              <button class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200">3</button>
+              <button class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">&raquo;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Procedure Banner Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm hover:border-humg-blue transition cursor-pointer text-center group"
+               onclick="openHelpModal('Đăng ký thực tập tốt nghiệp')">
+            <div class="w-10 h-10 mx-auto rounded-full bg-blue-50 text-humg-blue flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-800">Thực tập & Đồ án</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Biểu mẫu & Hướng dẫn</p>
+          </div>
+
+          <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm hover:border-humg-blue transition cursor-pointer text-center group"
+               onclick="openHelpModal('Thủ tục Một Cửa sinh viên')">
+            <div class="w-10 h-10 mx-auto rounded-full bg-amber-50 text-humg-accent flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+              <i class="fa-solid fa-id-card-clip"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-800">Thủ tục Một Cửa</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Xác nhận, vay vốn, thẻ SV</p>
+          </div>
+
+          <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm hover:border-humg-blue transition cursor-pointer text-center group"
+               onclick="openHelpModal('Nộp học phí trực tuyến')">
+            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+              <i class="fa-solid fa-credit-card"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-800">Nộp học phí</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Cổng VNPAY / VietinBank</p>
+          </div>
+
+          <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm hover:border-humg-blue transition cursor-pointer text-center group"
+               onclick="openHelpModal('Quy chế & Quy định Đào tạo')">
+            <div class="w-10 h-10 mx-auto rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-2 group-hover:scale-110 transition">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-800">Quy chế đào tạo</div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Quy định tích lũy tín chỉ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Authentication & Student Utilities (4 cols on lg) -->
+      <div class="lg:col-span-4 space-y-5">
+        
+        <!-- CARD 1: DYNAMIC AUTHENTICATION / STUDENT CARD -->
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+          
+          <!-- Card Header with Portal Style -->
+          <div class="bg-gradient-to-r from-humg-dark to-humg-blue text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-user text-lg text-yellow-400"></i>
+              <h3 class="font-bold text-sm tracking-wide uppercase" id="authBoxTitle">Đăng nhập hệ thống</h3>
+            </div>
+            <span class="text-[10px] bg-white/20 text-blue-100 px-2 py-0.5 rounded font-mono">HUMG-CAS</span>
+          </div>
+
+          <!-- STATE A: LOGIN FORM (Shown when not logged in) -->
+          <div id="loginFormContainer" class="p-5">
+            <form id="studentLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+              <div>
+                <label for="studentCode" class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  Mã sinh viên / Tài khoản:
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
+                    <i class="fa-solid fa-user"></i>
+                  </span>
+                  <input type="text" id="studentCode" required placeholder="Ví dụ: 2221050123" 
+                         value="2221050123"
+                         class="w-full text-xs sm:text-sm pl-9 pr-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-humg-blue focus:border-humg-blue transition">
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="studentPassword" class="block text-xs font-bold text-slate-700 uppercase">
+                    Mật khẩu:
+                  </label>
+                  <a href="#modal-help" onclick="openHelpModal('Quên mật khẩu cổng đào tạo')" class="text-[11px] text-humg-blue hover:text-humg-accent font-medium">
+                    Quên mật khẩu?
+                  </a>
+                </div>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
+                    <i class="fa-solid fa-lock"></i>
+                  </span>
+                  <input type="password" id="studentPassword" required placeholder="Nhập mật khẩu..." 
+                         value="humg@2026"
+                         class="w-full text-xs sm:text-sm pl-9 pr-10 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-humg-blue focus:border-humg-blue transition">
+                  <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
+                    <i id="pwdToggleIcon" class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Remember me & Captcha hint -->
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" id="rememberMe" checked class="rounded text-humg-blue focus:ring-humg-blue w-3.5 h-3.5">
+                  <span>Ghi nhớ phiên</span>
+                </label>
+                <span class="text-[11px] text-slate-400">Phiên bảo mật SSL</span>
+              </div>
+
+              <!-- Standard Login Button -->
+              <button type="submit" id="submitBtn" 
+                      class="w-full bg-humg-blue hover:bg-humg-dark text-white font-bold py-2.5 px-4 rounded-lg shadow transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>ĐĂNG NHẬP</span>
+              </button>
+
+              <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-slate-200"></div>
+                <span class="flex-shrink mx-2 text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Hoặc</span>
+                <div class="flex-grow border-t border-slate-200"></div>
+              </div>
+
+              <!-- Office 365 Direct Login Button -->
+              <button type="button" onclick="loginWithOffice365()" 
+                      class="w-full bg-[#2F2F2F] hover:bg-black text-white font-medium py-2.5 px-3 rounded-lg border border-slate-700 transition flex items-center justify-center gap-2.5 text-xs shadow-sm">
+                <!-- Microsoft 4-square icon -->
+                <svg class="w-4 h-4" viewBox="0 0 21 21">
+                  <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                  <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                  <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                  <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                </svg>
+                <span>Đăng nhập qua <strong>Microsoft Office 365</strong></span>
+              </button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+              <p class="text-[11px] text-slate-500">
+                Chưa có tài khoản hoặc cần cấp lại mật khẩu Email HUMG?
+                <a href="#modal-help" onclick="openHelpModal('Hỗ trợ tài khoản sinh viên')" class="text-humg-accent font-semibold hover:underline block mt-0.5">
+                  Xem hướng dẫn tại đây
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <!-- STATE B: LOGGED IN STUDENT DASHBOARD (Shown when authenticated) -->
+          <div id="studentDashboardContainer" class="hidden p-5">
+            <!-- Student Header Badge -->
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+              <div class="w-12 h-12 rounded-full bg-humg-blue text-white flex items-center justify-center font-bold text-lg border-2 border-yellow-400">
+                <span id="studentAvatarLetters">NV</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h4 id="studentFullName" class="text-sm font-bold text-slate-800 truncate">NGUYỄN VĂN AN</h4>
+                <p class="text-xs text-slate-500 font-mono" id="studentCodeDisplay">MSV: 2221050123</p>
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-semibold px-2 py-0.2 rounded mt-0.5">
+                  Đang học - Khóa 67
+                </span>
+              </div>
+            </div>
+
+            <!-- Quick Academic Metric Chips -->
+            <div class="grid grid-cols-2 gap-2 my-3 text-center">
+              <div class="bg-blue-50/70 p-2 rounded-lg border border-blue-100">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Tín chỉ tích lũy</span>
+                <p class="text-base font-black text-humg-blue" id="creditCount">76 / 135</p>
+              </div>
+              <div class="bg-amber-50/70 p-2 rounded-lg border border-amber-100">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Điểm CPA tích lũy</span>
+                <p class="text-base font-black text-humg-accent" id="gpaScore">3.28 / 4.0</p>
+              </div>
+            </div>
+
+            <!-- Major Details -->
+            <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100 mb-3 text-slate-600">
+              <div class="flex justify-between">
+                <span>Ngành học:</span>
+                <span class="font-semibold text-slate-800">Công nghệ Thông tin</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Lớp sinh hoạt:</span>
+                <span class="font-semibold text-slate-800">Tin học Mỏ K67</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Công nợ học phí:</span>
+                <span class="font-bold text-emerald-600">0 VNĐ (Đã hoàn thành)</span>
+              </div>
+            </div>
+
+            <!-- Direct Student Shortcuts -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="openStudentFeature('Đăng ký môn học HK2')" class="p-2 bg-blue-50 hover:bg-blue-100 text-humg-blue font-semibold rounded border border-blue-200 text-center flex flex-col items-center gap-1 transition">
+                <i class="fa-solid fa-laptop-code text-sm"></i>
+                <span>Đăng ký học phần</span>
+              </button>
+              <button onclick="openStudentFeature('Thời khóa biểu tuần')" class="p-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold rounded border border-slate-200 text-center flex flex-col items-center gap-1 transition">
+                <i class="fa-solid fa-calendar-day text-sm text-humg-accent"></i>
+                <span>Thời khóa biểu</span>
+              </button>
+              <button onclick="openStudentFeature('Bảng điểm cá nhân')" class="p-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold rounded border border-slate-200 text-center flex flex-col items-center gap-1 transition">
+                <i class="fa-solid fa-chart-column text-sm text-indigo-600"></i>
+                <span>Bảng điểm chi tiết</span>
+              </button>
+              <button onclick="openStudentFeature('Học phí & Công nợ')" class="p-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold rounded border border-slate-200 text-center flex flex-col items-center gap-1 transition">
+                <i class="fa-solid fa-receipt text-sm text-emerald-600"></i>
+                <span>Học phí sinh viên</span>
+              </button>
+            </div>
+
+            <!-- Logout Button -->
+            <button onclick="handleLogout()" class="mt-4 w-full text-center text-xs text-rose-600 hover:text-rose-800 font-semibold py-1.5 border border-rose-200 rounded hover:bg-rose-50 transition">
+              <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Đăng xuất phiên làm việc
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2: MOBILE APPLICATION PROMOTION -->
+        <div class="bg-gradient-to-br from-white to-blue-50/50 rounded-xl shadow-sm border border-slate-200 p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="p-1.5 rounded-lg bg-humg-accent text-white text-xs">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </span>
+            <h4 class="font-bold text-xs uppercase text-slate-800">Cài đặt ứng dụng di động</h4>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">
+            Tra cứu lịch học, nhận thông báo điểm thi tức thì trên điện thoại thông minh với ứng dụng <strong>HUMG Sinh viên</strong>.
+          </p>
+          <div class="flex items-center gap-3">
+            <!-- Simulated QR code -->
+            <div class="w-20 h-20 bg-white border border-slate-300 rounded p-1 flex-shrink-0 flex items-center justify-center">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://daotaodaihoc.humg.edu.vn" 
+                   alt="HUMG QR Code" class="w-full h-full object-contain">
+            </div>
+            <div class="space-y-1.5 flex-1">
+              <a href="#" onclick="showDownloadPrompt('Google Play')" class="block bg-slate-900 hover:bg-slate-800 text-white rounded p-1.5 text-center text-[11px] font-medium transition">
+                <i class="fa-brands fa-google-play mr-1 text-emerald-400"></i> Google Play
+              </a>
+              <a href="#" onclick="showDownloadPrompt('App Store')" class="block bg-slate-900 hover:bg-slate-800 text-white rounded p-1.5 text-center text-[11px] font-medium transition">
+                <i class="fa-brands fa-apple mr-1 text-slate-200"></i> App Store
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: IMPORTANT ANNOUNCEMENT LINKS -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <h4 class="text-xs font-bold uppercase text-slate-700 pb-2 border-b border-slate-100 flex items-center gap-1.5">
+            <i class="fa-solid fa-link text-humg-blue"></i> Liên kết nhanh học vụ
+          </h4>
+          <ul class="divide-y divide-slate-100 text-xs text-slate-600 mt-2 space-y-1">
+            <li class="py-1.5 hover:text-humg-blue flex items-center justify-between cursor-pointer" onclick="openHelpModal('Hướng dẫn nộp học phí qua VNPAY')">
+              <span>Hướng dẫn nộp học phí qua QR VNPAY</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </li>
+            <li class="py-1.5 hover:text-humg-blue flex items-center justify-between cursor-pointer" onclick="openHelpModal('Quy định chuẩn đầu ra ngoại ngữ')">
+              <span>Chuẩn đầu ra Ngoại ngữ & Tin học</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </li>
+            <li class="py-1.5 hover:text-humg-blue flex items-center justify-between cursor-pointer" onclick="openHelpModal('Đăng ký xét cấp học bổng KKHT')">
+              <span>Tiêu chuẩn xét học bổng KKHT 2026</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </li>
+            <li class="py-1.5 hover:text-humg-blue flex items-center justify-between cursor-pointer" onclick="openHelpModal('Hướng dẫn kích hoạt hòm thư điện tử HUMG')">
+              <span>Kích hoạt email sinh viên @ms.humg.edu.vn</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="bg-[#072440] text-slate-300 text-xs mt-12 border-t-4 border-humg-accent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- University Details -->
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded bg-humg-blue text-white flex items-center justify-center font-bold text-sm">
+              M-Đ
+            </span>
+            <span class="font-black text-white text-sm tracking-wide">TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT</span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Cơ sở chính: Số 18 Phố Viên - Phường Đức Thắng - Quận Bắc Từ Liêm - Hà Nội.<br>
+            Cơ sở đào tạo Vũng Tàu: Số 01 đường Đỗ Nhuận, Phường 11, TP. Vũng Tàu, Tỉnh Bà Rịa - Vũng Tàu.
+          </p>
+          <div class="space-y-1 text-slate-400">
+            <p><i class="fa-solid fa-envelope mr-1.5 text-humg-accent"></i> Đào tạo: <a href="mailto:daotao@humg.edu.vn" class="hover:underline text-blue-300">daotao@humg.edu.vn</a></p>
+            <p><i class="fa-solid fa-phone mr-1.5 text-humg-accent"></i> Điện thoại bàn: 024.3838 9633 - 024.3838 6214</p>
+          </div>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-3 space-y-2">
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-2">Đơn vị quản lý</h5>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="https://humg.edu.vn" target="_blank" class="hover:text-white transition">Cổng thông tin Trường</a></li>
+            <li><a href="#" onclick="openHelpModal('Phòng Đào tạo Đại học')" class="hover:text-white transition">Phòng Đào tạo Đại học</a></li>
+            <li><a href="#" onclick="openHelpModal('Phòng Công tác Chính trị - Sinh viên')" class="hover:text-white transition">Phòng CTCT - Sinh viên</a></li>
+            <li><a href="#" onclick="openHelpModal('Trung tâm Máy tính & Mạng')" class="hover:text-white transition">Trung tâm Công nghệ Thông tin</a></li>
+          </ul>
+        </div>
+
+        <!-- Portal Info & System Version -->
+        <div class="md:col-span-3 space-y-2">
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-2">Thông tin hệ thống</h5>
+          <p class="text-slate-400">
+            Phần mềm quản lý đào tạo theo học chế tín chỉ đại học - Phiên bản nâng cấp Aqtech Portal 2026.
+          </p>
+          <div class="pt-2 text-[11px] text-slate-400">
+            <span class="inline-block px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
+              v4.8.2-PROD
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-blue-900/60 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-2">
+        <p>&copy; 2026 Bản quyền thuộc Trường Đại học Mỏ - Địa chất (HUMG). Đã đăng ký bản quyền.</p>
+        <p>Phát triển dựa trên nền tảng Cổng Quản lý Đào tạo Đại học</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Announcement & Content Viewer -->
+  <div id="contentModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+      <div class="bg-gradient-to-r from-humg-dark to-humg-blue text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-sm sm:text-base pr-4">Thông báo chi tiết</h3>
+        <button onclick="closeModal()" class="text-white/80 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 max-h-[75vh] overflow-y-auto custom-scroll text-sm text-slate-700 leading-relaxed" id="modalBody">
+        <!-- Content inserted dynamically -->
+      </div>
+      <div class="bg-slate-50 px-5 py-3 border-t border-slate-100 flex justify-between items-center text-xs">
+        <span class="text-slate-400" id="modalMeta">Học kỳ II năm học 2025-2026</span>
+        <button onclick="closeModal()" class="bg-humg-blue hover:bg-humg-dark text-white px-4 py-1.5 rounded font-semibold transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-xl border border-slate-700 flex items-center gap-2.5">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+      <span id="toastMessage">Thao tác thành công</span>
+    </div>
+  </div>
+
+  <script>
+    // Mock Data Store for University Articles
+    const articlesData = {
+      1: {
+        title: "Thông báo về việc tổ chức đăng ký khối lượng học tập đợt bổ sung Học kỳ II năm học 2025 - 2026",
+        date: "18/02/2026",
+        author: "Phòng Đào tạo Đại học",
+        views: "1,420",
+        content: `
+          <p class="mb-3">Kính gửi: Toàn thể sinh viên các khóa đào tạo hệ Đại học chính quy.</p>
+          <p class="mb-3">Căn cứ tiến độ năm học 2025 - 2026, Nhà trường thông báo kế hoạch mở cổng đăng ký học phần bổ sung như sau:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3 text-slate-600">
+            <li><strong>Thời gian mở cổng:</strong> Từ 08h00 ngày 20/02/2026 đến 17h00 ngày 25/02/2026.</li>
+            <li><strong>Đối tượng:</strong> Sinh viên cần học trả nợ, học cải thiện, hoặc sinh viên khóa cuối cần bổ sung tín chỉ tốt nghiệp.</li>
+            <li><strong>Quy định hủy môn:</strong> Sinh viên không tự ý hủy các lớp học phần bắt buộc đã được xếp cứng theo thời khóa biểu của khóa ngành.</li>
+          </ul>
+          <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded text-xs text-amber-900 mb-3">
+            <strong>Lưu ý:</strong> Sinh viên phải hoàn thành công nợ học phí của kỳ trước để hệ thống mở quyền đăng ký theo đúng quy định học vụ.
+          </div>
+          <p>Mọi vướng mắc về trùng lịch học, xin mở thêm chỉ tiêu sĩ số, sinh viên gửi đơn qua phân hệ "Một Cửa Online" hoặc liên hệ Khoa phụ trách học phần.</p>
+        `
+      },
+      2: {
+        title: "Lịch thi kết thúc học phần đợt thi chính thức Học kỳ I năm học 2025 - 2026 (Điều chỉnh)",
+        date: "15/02/2026",
+        author: "Phòng Khảo thí & Đảm bảo chất lượng",
+        views: "3,892",
+        content: `
+          <p class="mb-3">Phòng Khảo thí và ĐBCL giáo dục thông báo điều chỉnh ca thi kết thúc môn cho các môn thi tự luận và trắc nghiệm máy tính:</p>
+          <p class="mb-2"><strong>Địa điểm thi:</strong> Khu giảng đường A, B và Khu thực hành phòng máy Nhà C12.</p>
+          <ul class="list-disc pl-5 space-y-1 mb-3 text-slate-600">
+            <li>Sinh viên phải mang theo Thẻ sinh viên hoặc Căn cước công dân có gắn chip.</li>
+            <li>Có mặt trước giờ thi ít nhất 15 phút để làm thủ tục vào phòng thi.</li>
+            <li>Nghiêm cấm mang điện thoại thông minh, đồng hồ thông minh và thiết bị truyền tin vào phòng thi.</li>
+          </ul>
+          <p>Vui lòng đăng nhập vào tài khoản cá nhân để xem số báo danh và phòng thi chi tiết.</p>
+        `
+      },
+      3: {
+        title: "Hướng dẫn cài đặt xác thực 2 bước (MFA) & Đăng nhập bằng tài khoản Office 365 HUMG",
+        date: "10/02/2026",
+        author: "Trung tâm Công nghệ Thông tin",
+        views: "5,120",
+        content: `
+          <p class="mb-3">Tất cả sinh viên trường Đại học Mỏ - Địa chất đều được cấp một tài khoản Microsoft Office 365 có dạng: <code>[MãSV]@ms.humg.edu.vn</code>.</p>
+          <h4 class="font-bold text-humg-blue mb-1">Các bước liên kết và đăng nhập:</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 mb-3 text-slate-600">
+            <li>Truy cập <a href="https://portal.office.com" class="text-blue-600 underline">portal.office.com</a> bằng tài khoản trường cấp.</li>
+            <li>Cài ứng dụng <strong>Microsoft Authenticator</strong> trên điện thoại thông minh.</li>
+            <li>Quét mã QR để hoàn tất cài đặt xác thực 2 yếu tố (2FA).</li>
+            <li>Tại cổng đào tạo này, nhấn vào nút "Đăng nhập qua Microsoft Office 365" để vào hệ thống một chạm.</li>
+          </ol>
+          <p>Nếu quên mật khẩu email sinh viên, liên hệ Trung tâm CNTT - Phòng 402 nhà C12.</p>
+        `
+      },
+      4: {
+        title: "Thông báo kế hoạch nộp hồ sơ xét tốt nghiệp đợt tháng 03/2026 cho sinh viên Đại học chính quy",
+        date: "05/02/2026",
+        author: "Phòng Đào tạo Đại học",
+        views: "2,741",
+        content: `
+          <p class="mb-3">Nhà trường thông báo kế hoạch tiếp nhận hồ sơ xét công nhận tốt nghiệp đợt 1 năm 2026:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3 text-slate-600">
+            <li>Điều kiện: Đã tích lũy đủ các học phần trong chương trình khung đào tạo.</li>
+            <li>Đạt chứng chỉ chuẩn đầu ra Ngoại ngữ (TOEIC/VSTEP/IELTS) và Tin học chuẩn MOS/IC3 theo quy định.</li>
+            <li>Đã hoàn thành nghĩa vụ học phí và học phần Giáo dục thể chất, GDQP-AN.</li>
+          </ul>
+          <p>Hạn cuối nộp chứng chỉ chuyển đổi: 17h00 ngày 28/02/2026 tại bàn tiếp nhận Một Cửa Nhà C12.</p>
+        `
+      },
+      5: {
+        title: "Quy trình xin cấp bảng điểm, giấy chứng nhận sinh viên qua hệ thống Một cửa Online",
+        date: "28/01/2026",
+        author: "Tổ Tiếp nhận & Trả kết quả (Một Cửa)",
+        views: "4,310",
+        content: `
+          <p class="mb-2">Sinh viên không cần đến xếp hàng trực tiếp tại trường khi cần các giấy tờ xác nhận học vụ:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3 text-slate-600">
+            <li><strong>Bước 1:</strong> Đăng nhập Cổng đào tạo hoặc Cổng dịch vụ Một Cửa online.</li>
+            <li><strong>Bước 2:</strong> Chọn "Đăng ký dịch vụ" -> Chọn "Cấp bảng điểm quá trình" hoặc "Giấy xác nhận tạm hoãn NVQS".</li>
+            <li><strong>Bước 3:</strong> Chọn phương thức nhận: Tại bộ phận Một cửa hoặc Chuyển phát nhanh bưu điện về nhà.</li>
+            <li><strong>Bước 4:</strong> Thanh toán lệ phí trực tuyến qua cổng VNPay/VietinBank e-banking.</li>
+          </ul>
+          <p>Thời gian xử lý: Từ 1 đến 3 ngày làm việc kể từ thời điểm hồ sơ hợp lệ.</p>
+        `
+      }
+    };
+
+    // User State Management
+    let currentUser = null;
+
+    // Check Local Storage on Start
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedUser = localStorage.getItem("humg_student_session");
+      if (savedUser) {
+        try {
+          currentUser = JSON.parse(savedUser);
+          renderLoggedInState();
+        } catch (e) {
+          localStorage.removeItem("humg_student_session");
+        }
+      }
+      setupSearch();
+    });
+
+    // Handle Login Form Submission
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById("studentCode").value.trim();
+      const pwdInput = document.getElementById("studentPassword").value.trim();
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!codeInput || !pwdInput) {
+        showToast("Vui lòng điền đầy đủ mã sinh viên và mật khẩu", "error");
+        return;
+      }
+
+      // Show loading effect
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang xác thực...`;
+
+      setTimeout(() => {
+        currentUser = {
+          studentId: codeInput,
+          name: codeInput === "2221050123" ? "NGUYỄN VĂN AN" : "SINH VIÊN HUMG",
+          class: "Tin học Mỏ K67",
+          major: "Công nghệ Thông tin",
+          credits: "76 / 135",
+          gpa: "3.28",
+          email: `${codeInput}@ms.humg.edu.vn`
+        };
+
+        if (document.getElementById("rememberMe").checked) {
+          localStorage.setItem("humg_student_session", JSON.stringify(currentUser));
+        }
+
+        renderLoggedInState();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP`;
+        showToast(`Đăng nhập thành công! Xin chào ${currentUser.name}`);
+      }, 700);
+    }
+
+    // Direct Login with Office 365 Mock
+    function loginWithOffice365() {
+      showToast("Đang kết nối cổng Microsoft STS...", "info");
+      setTimeout(() => {
+        currentUser = {
+          studentId: "2221050123",
+          name: "NGUYỄN VĂN AN (Office 365)",
+          class: "Tin học Mỏ K67",
+          major: "Công nghệ Thông tin",
+          credits: "76 / 135",
+          gpa: "3.28",
+          email: "2221050123@ms.humg.edu.vn"
+        };
+        localStorage.setItem("humg_student_session", JSON.stringify(currentUser));
+        renderLoggedInState();
+        showToast("Đăng nhập Microsoft Office 365 thành công!");
+      }, 900);
+    }
+
+    // Render Logged-in Dashboard View
+    function renderLoggedInState() {
+      document.getElementById("loginFormContainer").classList.add("hidden");
+      document.getElementById("studentDashboardContainer").classList.remove("hidden");
+      document.getElementById("authBoxTitle").innerText = "Thông tin sinh viên";
+
+      document.getElementById("studentFullName").innerText = currentUser.name;
+      document.getElementById("studentCodeDisplay").innerText = "MSV: " + currentUser.studentId;
+      document.getElementById("creditCount").innerText = currentUser.credits || "76 / 135";
+      document.getElementById("gpaScore").innerText = (currentUser.gpa || "3.28") + " / 4.0";
+
+      // Initials for avatar
+      const parts = currentUser.name.split(" ");
+      const initials = parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]) : "SV";
+      document.getElementById("studentAvatarLetters").innerText = initials;
+    }
+
+    // Logout
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem("humg_student_session");
+      document.getElementById("loginFormContainer").classList.remove("hidden");
+      document.getElementById("studentDashboardContainer").classList.add("hidden");
+      document.getElementById("authBoxTitle").innerText = "Đăng nhập hệ thống";
+      showToast("Đã đăng xuất tài khoản an toàn.");
+    }
+
+    // Password visibility toggle
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById("studentPassword");
+      const icon = document.getElementById("pwdToggleIcon");
+      if (pwdInput.type === "password") {
+        pwdInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        pwdInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+
+    // Open article modal
+    function openArticle(id) {
+      const item = articlesData[id];
+      if (!item) return;
+
+      document.getElementById("modalTitle").innerText = item.title;
+      document.getElementById("modalMeta").innerText = `Ngày đăng: ${item.date} | ${item.author} | Lượt xem: ${item.views}`;
+      document.getElementById("modalBody").innerHTML = item.content;
+      
+      const modal = document.getElementById("contentModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openHelpModal(title) {
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalMeta").innerText = "Cổng thông tin đào tạo HUMG";
+      document.getElementById("modalBody").innerHTML = `
+        <div class="space-y-3">
+          <p>Hệ thống hướng dẫn tiện ích: <strong>${title}</strong></p>
+          <p class="text-slate-600">Để thực hiện chức năng này, sinh viên vui lòng đăng nhập vào tài khoản cá nhân được trường cấp hoặc liên hệ phòng chức năng:</p>
+          <div class="bg-blue-50 p-3 rounded border border-blue-100 text-xs">
+            <p><strong>Bộ phận Một cửa - Trường ĐH Mỏ - Địa chất:</strong></p>
+            <p>Địa chỉ: Tầng 1 Nhà C12, Số 18 Phố Viên, Đức Thắng, Bắc Từ Liêm, Hà Nội.</p>
+            <p>Điện thoại: (024) 3838 9633 | Email: motcua@humg.edu.vn</p>
+          </div>
+          <p class="text-xs text-slate-500">Giờ làm việc: Sáng 08h00 - 11h30, Chiều 13h30 - 17h00 (Từ thứ 2 đến thứ 6).</p>
+        </div>
+      `;
+      const modal = document.getElementById("contentModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function showModal(title, text) {
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalMeta").innerText = "Thông báo quan trọng";
+      document.getElementById("modalBody").innerHTML = `<p class="leading-relaxed">${text}</p>`;
+      const modal = document.getElementById("contentModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("contentModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Check auth before navigation
+    function checkAuthAndNavigate(featureName) {
+      if (!currentUser) {
+        showToast(`Vui lòng đăng nhập để sử dụng tính năng "${featureName}"`, "error");
+        document.getElementById("studentCode").focus();
+      } else {
+        openStudentFeature(featureName);
+      }
+    }
+
+    function openStudentFeature(featureName) {
+      showModal(
+        `Phân hệ: ${featureName}`,
+        `<div class="space-y-3">
+          <div class="p-3 bg-emerald-50 text-emerald-800 rounded border border-emerald-200">
+            <i class="fa-solid fa-check-circle mr-1"></i> Xác thực tài khoản thành công: <strong>${currentUser.name}</strong> (${currentUser.studentId})
+          </div>
+          <p>Đang tải dữ liệu học phần từ máy chủ cơ sở dữ liệu đào tạo tín chỉ cho học kỳ II (2025 - 2026)...</p>
+          <p class="text-xs text-slate-500">Thời gian đồng bộ dữ liệu: Hôm nay.</p>
+        </div>`
+      );
+    }
+
+    // Category Filter in Tabs
+    function filterCategory(cat) {
+      document.querySelectorAll(".cat-pill").forEach(el => {
+        el.classList.remove("bg-humg-blue", "text-white", "shadow-sm");
+        el.classList.add("text-slate-600", "hover:bg-slate-100");
+      });
+
+      const activeBtn = document.getElementById(`btn-cat-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-humg-blue", "text-white", "shadow-sm");
+        activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+      }
+
+      const articles = document.querySelectorAll(".article-item");
+      let visibleCount = 0;
+      articles.forEach(art => {
+        if (cat === "all" || art.getAttribute("data-category") === cat) {
+          art.style.display = "flex";
+          visibleCount++;
+        } else {
+          art.style.display = "none";
+        }
+      });
+      document.getElementById("articleCount").innerText = visibleCount;
+    }
+
+    function switchTab(tabId) {
+      if (tabId === 'tab-notices') {
+        filterCategory('thong-bao');
+      } else if (tabId === 'tab-news') {
+        filterCategory('tin-tuc');
+      } else if (tabId === 'tab-guides') {
+        filterCategory('huong-dan');
+      } else {
+        filterCategory('all');
+      }
+      showToast("Đã chuyển tab nội dung");
+    }
+
+    // Search bar filter
+    function setupSearch() {
+      const searchInput = document.getElementById("searchInput");
+      if (!searchInput) return;
+
+      searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        const articles = document.querySelectorAll(".article-item");
+        let visibleCount = 0;
+
+        articles.forEach(art => {
+          const text = art.innerText.toLowerCase();
+          if (text.includes(query)) {
+            art.style.display = "flex";
+            visibleCount++;
+          } else {
+            art.style.display = "none";
+          }
+        });
+        document.getElementById("articleCount").innerText = visibleCount;
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    }
+
+    function toggleMobileMenu() {
+      if (mobileMenu) {
+        mobileMenu.classList.add("hidden");
+      }
+    }
+
+    // Toast helper
+    function showToast(msg, type = "success") {
+      const toast = document.getElementById("toastNotification");
+      const text = document.getElementById("toastMessage");
+      const icon = document.getElementById("toastIcon");
+
+      text.innerText = msg;
+      if (type === "error") {
+        icon.className = "fa-solid fa-circle-exclamation text-rose-400 text-base";
+      } else if (type === "info") {
+        icon.className = "fa-solid fa-circle-info text-blue-400 text-base";
+      } else {
+        icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+      }
+
+      toast.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+      }, 3500);
+    }
+
+    function showDownloadPrompt(store) {
+      showToast(`Chuyển hướng đến ${store} để tải ứng dụng HUMG Sinh viên...`, 'info');
+    }
+  </script>
+</body>
+</html>

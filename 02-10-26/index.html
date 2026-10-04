@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bai 7 - Js</title>
+</head>
+<body>
+    <!-- Internal JavaScript -->
+    <script>
+        // Có thể chia thêm mã nguồn html vào trong JS
+        // Lưu ý: html phải đặt trong cặp dấu " "
+        document.writeln("Hello <br> World");
+
+        var tenSinhVien = "Anh Đức";
+        var tuoi = 22;
+        document.writeln(tenSinhVien + "<br>" + tuoi);
+
+        var soThuNhat = 10;
+        var soThuHai = 5;
+        // + - * /
+        // % chia lay phan du
+
+        var KetQua =  soThuNhat + soThuHai;
+        document.writeln("Ket qua la: " + KetQua);
+
+        // += _= *= /= %=
+        // tuong duong: soThuNhat = soThuNhat+soThuHai
+        document.writeln(++soThuNhat);
+        document.writeln(--soThuNhat);
+        soThuNhat+=soThuHai ;
+        document.writeln(soThuNhat);
+
+        // string
+        // number
+        // boolean (true/false)
+    
+        var a = "20";
+        var b = "5.5";
+        var tong = parseInt(a) + parseFloat(b);
+        // chuyen string => number dung parseInt()
+        document.writeln(tong);
+
+        document.writeln("<br>");
+        // kiem tra do dai chuoi length
+        document.writeln(tenSinhVien.length);
+
+        // kiem tra ton tai
+        // indexOf tim vi tri dau tien(co: vi tri / k co: -1)
+        document.writeln(tenSinhVien.indexOf("c"));
+
+        // includes tim vi tri (co: true / kco: false)
+        document.writeln(tenSinhVien.includes("n"))
+
+        // replace thay the tu
+        document.writeln(tenSinhVien.replace("Anh", "Thanh"));
+
+        // thay the chuoi
+        tenSinhVien = tenSinhVien.replace("Anh", "Thanh")
+
+        // Kiem tra ky tu bat dau
+        document.writeln(tenSinhVien.startsWith("Anh"))
+
+        // Viet in hoa, thuong
+        document.writeln(tenSinhVien.toUpperCase());
+        document.writeln(tenSinhVien.toLowerCase());
+
+        // kiem tra du lieu co phai so khong isNaN
+        document.writeln(isNaN("a"))
+
+        // Date
+        var homeNay = new Date();
+        document.writeln("<br>");
+        document.writeln(homeNay);
+
+        // khai bao ngay cu the dinh danh thang/ngay/nam
+        var ngay = new Date ("10/20/2026");
+        document.writeln("<br>");
+        document.writeln(ngay);
+
+        // lay nam
+        var nam = homeNay.getFullYear();
+        document.writeln("<br>");
+        document.writeln(nam);
+
+        // lay thang
+        var thang = homeNay.getMonth() + 1;
+        document.writeln("<br>");
+        document.writeln(thang);
+
+        // lay ngay
+        var ngay = homeNay.getDate();
+        document.writeln("<br>");
+        document.writeln(ngay);
+
+        //  lay thu
+        var thu = homeNay.getDay();
+        document.writeln("<br>");
+        document.writeln(thu);
+
+        var namSinhDuc = nam - tuoi;
+        document.writeln("<br>");
+        document.writeln("Duc sinh nam " + namSinhDuc);
+
+
+
+        // Mang  Array
+        var mangSo = [1,2,3,4,5];
+        var mangTen = ["Thuy", "Mai", "Lan"];
+        var thongTin = ["Thuy", 21, false];
+
+        document.writeln("<br>");
+        document.writeln(mangSo[2]);
+
+        document.writeln("<br>");
+        document.writeln(mangTen[1]);
+
+        document.writeln("<br>");
+        document.writeln(thongTin[0]);
+
+        // kiem tra do dai mang
+        document.writeln("<br>");
+        document.writeln(mangSo.length);
+
+        // Gop mang concat
+        var mang = mangSo.concat(mangTen, thongTin);
+        document.writeln("<br>");
+        document.writeln(mang);
+
+        // join chuyen 1 mang thanh chuoi string
+        document.writeln("<br>");
+        document.writeln(mangSo.join("ngay-"));
+
+        // pop lay ra so cuoi cung
+        document.writeln("<br>");
+        document.writeln(mangSo.pop());
+
+        // push lay ra noi dung cuoi cung
+        document.writeln("<br>");
+        mangSo.push(6)
+        document.writeln(mangSo.reverse());
+
+        // == so sanh bang
+        // != so sanh khac
+        // >
+        // <
+        // >=
+        // <=
+        document.writeln("<br>");
+        document.writeln(soThuNhat == soThuHai);
+
+
+        // && thoa man ca 2 dieu kien
+        document.writeln("<br>");
+        document.writeln((soThuNhat > soThuHai) && (a>b));
+
+        // || thoa man 1 trong 2 dieu kien
+        document.writeln("<br>");
+        document.writeln((soThuNhat > soThuHai) || (a>b));
+
+        
+        // Cau dieu kien
+        // var nhapthu = input
+        document.writeln("<br>");
+        if(thu==5){
+            document.writeln("Hôm nay là thứ 6");
+            }
+        else{
+            document.writeln("Hôm nay không phải là thứ 6");
+        }
+
+
+        document.writeln("<br>");
+        var diem = parseFloat(prompt("Hãy nhập điểm: "));
+
+    if (isNaN(diem) || diem < 0 || diem > 10) {
+        document.writeln("Điểm nhập vào không hợp lệ (phải từ 0 đến 10)");
+    } else if (diem < 4) {
+        document.writeln("Bạn đã bị điểm F");
+    } else if (diem <= 5) {
+        document.writeln("Bạn đã đạt được điểm D");
+    } else if (diem <= 7) {
+        document.writeln("Bạn đã đạt được điểm C");
+    } else if (diem <= 8.5) {
+        document.writeln("Bạn đã đạt được điểm B");
+    } else {
+        document.writeln("Xuất sắc, Bạn đạt được điểm A");
+    }
+
+
+        document.writeln("<br>");
+    </script>
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

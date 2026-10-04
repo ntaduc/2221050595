@@ -1,0 +1,1 @@
+document.writeln("Hellp world 2")

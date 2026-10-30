@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Tinh tong</h1>
+    <div>
+        So thu 1: <input type="number" id="sothunhat">
+    </div>
+    <div>
+           So thu 2: <input type="number" id="sothuhai">
+    </div>
+    <div>
+        <button onclick="tinhtong()">Tinh Tong</button>
+    </div>
+    <div>
+        Ket qua: <input type="text" id="tong">
+    </div>
+</body>
+<script>
+    function tinhtong(){
+        var sothunhat = parseFloat(document.getElementById("sothunhat").value);
+        var sothuhai = parseFloat(document.getElementById("sothuhai").value);
+        document.getElementById("tong").value = "tong la: "+ parseFloat(sothuhai + sothunhat);
+    }
+</script>
+</html>

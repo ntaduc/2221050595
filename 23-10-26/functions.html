@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        Ho va Ten: <input type="text" id="hovaten">
+    </div>
+    <div>
+        <button onclick="xinchao('Anh Duc ', 22)">Xin Chao</button>
+    </div>
+    <div>
+        Ket Qua: <input type="text" id="ketqua">
+    </div>
+    <script>
+        // function: chi chay khi duoc goi den
+        // tao function: dung cu phap ten ham + ham
+        // 
+        function xinchao(){
+            var ten = document.getElementById("hovaten").value;
+            document.getElementById("ketqua").value = "Xin chao " + ten;
+        }
+
+        // Goi ham
+        xinchao()
+
+        // ham co tham so
+        // function + ten(tham so){ham}  : cac tham so ngan cach nhau boi dau phay
+        function xinchao2(ten){
+            document.writeln("Xin Chao 2 " + ten);
+        }
+        xinchao2(" Anh Duc")
+
+        // Sua ham xinchao2 in ra ten + tuoi
+        function xinchao3(ten, tuoi){
+            document.writeln("Xin Chao 3 " + ten + tuoi);
+        }
+        xinchao3(" Duc ", 22)
+
+        // Tao ham tinh dien tich hcn
+        function dientich(dai, rong){
+            document.writeln("Dien tich hinh chu nhat la: " + dai*rong)
+            document.writeln("<br>")
+        }
+        dientich(10,20)
+
+        // Dung for de in ten tung nguoi trong mang
+        var danhsachsinhvien = ["Duc", "Dung", "Khanh","Van"];
+        for ( var sinhvien = 0; sinhvien < danhsachsinhvien.length; sinhvien++) {
+            if (danhsachsinhvien[sinhvien] != "Dung"){
+                document.writeln(danhsachsinhvien[sinhvien]);
+                document.writeln("<br>")
+            }
+        }
+
+        // Ham co 2 tham so (tim kiem ten sinh vien)
+        // Danh sach sinh vien, ten sinh vien can tim
+        // Dau ra: Neu co thi in ra co sinh vien / neu khong: khong co sinh vien
+
+        // function timkiem(dssvien, sviencantim){
+        //     var danhsachsinhvien = ["Duc", "Dung", "Khanh","Van"];
+        // for ( var sinhvien = 0; sinhvien < danhsachsinhvien.length; sinhvien++) {
+        //     if (danhsachsinhvien[sinhvien] = danhsachsinhvien){
+        //         document.writeln(danhsachsinhvien[sinhvien] + "co trong danh sach");
+        //         document.writeln("<br>")
+        //     }
+        //     else{
+        //         document.writeln(danhsachsinhvien[sinhvien] + "khong co trong danh sach");
+        //         document.writeln("<br>")
+        //     }
+        // }
+        // }
+        // timkiem(Duc)
+
+        function timkiemsinhvien(ds, ten){
+            if (ten == ds[i]){
+                for(var i= 0; i < danhsachsinhvien.length; i++)
+                document.writeln(ten + " co trong danh sach");
+                document.writeln("<br>")
+            }
+            else{
+                document.writeln(ten + " khong co trong danh sach");
+                document.writeln("<br>")
+            }
+        }
+        timkiemsinhvien(danhsachsinhvien, "Du")
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .khoi{
+            text-align: center;
+        }
+        img{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="khoi">
+        <h1>Che do sang</h1>
+        <img src="./bai9 -javascript/mattroi.png" alt="mattroi">
+    </div>
+    <div>
+        <button onclick="doichedo()">Doi che do</button>
+    </div>
+    <script>
+        var chedohientai = true;
+        function doichedo(){
+            if(chedohientai==true){
+                document.getElementsByTagName("body")[0].style = "background-color: black";
+                document.getElementsByTagName("h1")[0].innerHTML = "Che do toi";
+                document.getElementsByTagName("h1")[0].style = "color: white";
+                document.getElementsByTagName("img")[0].src = "./bai9 -javascript/mattrang.png";
+                chedohientai = false;
+            }
+            else{
+                document.getElementsByTagName("body")[0].style = "background-color: white";
+                document.getElementsByTagName("h1")[0].innerHTML = "Che do sang";
+                document.getElementsByTagName("h1")[0].style = "color: black";
+                document.getElementsByTagName("img")[0].src = "./bai9 -javascript/mattroi.png";
+                chedohientai = true;
+            }
+        }
+    </script>
+</body>
+</html>

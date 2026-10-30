@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // object: var name = { }
+        var thongTinSinhVien = {
+            hoten: "Nguyen Thanh Anh Duc",
+            tuoi: 22,
+            gioiTinh: true, //true: nam, false: nu
+            diaChi: {
+                thanhPho: "Ha Noi",
+                phuong:"Dong Ngac",
+                ngo:"Le Van Hien"
+            }
+
+        }
+
+        var thongTinBoPhim = {
+            tenPhim: "Resident Evil",
+            daoDien: "Paul WS Anderson",
+            theLoai: "Kinh Di",
+            thoiLuong: "120p",
+            nam: "2002",
+            dienVien:{
+                dienVienChinh:[
+                    " Milla Jovovich", " Michelle Rodriguez"
+                ],
+                dienVienPhu:[
+                    " Eric Mabius", " James Purefoy", " Martin Crewes"," Colin Salmon"
+                ],
+            }
+        }
+
+        document.writeln("<br>");
+        document.writeln(thongTinBoPhim.dienVien.dienVienPhu);
+
+
+        document.writeln("<br>")
+        // switch case
+        var d = new Date();
+        var theDay = d.getDate();
+        switch (theDay) {
+            case 5:
+                document.writeln("Finally Friday");
+                break;
+        
+            case 4:
+                document.writeln("Super Saturday");
+                break;
+        
+            case 3:
+                document.writeln("Sleepy Sunday");
+                break;
+            default:
+                document.writeln("I'm a looking forward in the weekend");
+        }
+
+        
+        document.writeln("<br>")
+        // for
+        for (var index = 1; index <=3; index++) {
+            document.writeln("Xin Chao ", index)
+            document.writeln("<br>")
+        }
+
+        var danhSachSinhVien = ["Thuy", "Hoa", "Lan", "Mai", "Linh"];
+        for (var i = 0; i < danhSachSinhVien.length; i++) {            
+            if(danhSachSinhVien[i]=="Lan" || danhSachSinhVien[i]=="Linh") {
+                document.writeln("Xin Chao ", danhSachSinhVien[i]);
+                document.writeln("<br>")                    
+                }
+            }
+        
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+.main{
+            display: flex;
+        }
+        .trai{
+            width:80%;
+            height:500px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .phai{
+            width:20%;
+            height:500px;
+            border: 1px solid gray;
+            border-radius: 20px;
+        }
+        .video{
+            width:90%;
+            height:450px;
+            background-color:black;
+            border-radius: 20px;
+        }
+        h1{
+            text-align: center;
+        }
+        .bai-hat{
+            width:95%;
+            height: 70px;
+            margin:10px auto;
+            background-color: #fff;
+            display:flex;
+            align-items: center;
+            
+        }
+        img{
+            width:40%;
+            margin-right: 10px;
+            height:100%;
+        }
+        p{
+            width:75%;
+        }
+        .bai-hat:hover{
+            background-color:gray;
+
+        }
+        
